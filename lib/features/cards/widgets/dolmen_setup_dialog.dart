@@ -1,3 +1,5 @@
+import 'package:gallerist/app/widgets/game_marker.dart';
+
 import '../../../l10n/app_localizations.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -10,7 +12,7 @@ enum DolmenPair {
   brown,
   black;
 
-  String get asset => 'assets/dolmens/dolmen-$name.png';
+  String get marker => 'dolmens/dolmen-$name';
 
   String label(AppLocalizations l10n) => switch (this) {
     pink => l10n.dolmenPink,
@@ -69,7 +71,7 @@ class _DolmenSetupDialogState extends State<DolmenSetupDialog> {
                 for (final option in widget.pairs)
                   ChoiceChip(
                     key: Key('dolmen-pair-${option.name}'),
-                    avatar: Image.asset(option.asset, width: 24),
+                    avatar: GameMarker(option.marker, width: 24),
                     label: Text(option.label(l10n)),
                     selected: pair == option,
                     onSelected: (_) => setState(() => pair = option),

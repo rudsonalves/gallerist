@@ -1,3 +1,5 @@
+import 'package:gallerist/app/widgets/game_marker.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../l10n/app_localizations.dart';
@@ -63,9 +65,8 @@ class _AmuletDialogState extends State<AmuletDialog> {
                     return Stack(
                       fit: StackFit.expand,
                       children: [
-                        Image.asset(
-                          widget.color.medallionAsset,
-                          fit: BoxFit.contain,
+                        GameMarker(
+                          widget.color.medallionMarker,
                           excludeFromSemantics: true,
                         ),
                         for (final (index, center) in _centers.indexed)
@@ -73,8 +74,8 @@ class _AmuletDialogState extends State<AmuletDialog> {
                             Positioned(
                               left: center.dx * width - gemSize / 2,
                               top: center.dy * height - gemSize / 2,
-                              child: Image.asset(
-                                gem.asset,
+                              child: GameMarker(
+                                gem.marker,
                                 width: gemSize,
                                 height: gemSize,
                                 excludeFromSemantics: true,

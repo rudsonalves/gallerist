@@ -1,3 +1,5 @@
+import 'package:gallerist/app/widgets/game_marker.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../cards/automa_card.dart';
@@ -8,8 +10,8 @@ class AutomaFormBadge extends StatelessWidget {
   final AutomaForm form;
 
   @override
-  Widget build(BuildContext context) => Image.asset(
-    'assets/icons/form-${form.name}.png',
+  Widget build(BuildContext context) => GameMarker(
+    'icons/form-${form.name}',
     width: 32,
     height: 32,
     excludeFromSemantics: true,

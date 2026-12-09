@@ -8,7 +8,7 @@ enum AmuletGem {
   turquoise,
   blue;
 
-  String get asset => 'assets/gems/gem-$name.png';
+  String get marker => 'gems/gem-$name';
 }
 
 class SickleAmulet {

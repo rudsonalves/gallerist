@@ -1,3 +1,5 @@
+import 'package:gallerist/app/widgets/game_marker.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../l10n/app_localizations.dart';
@@ -40,7 +42,7 @@ class _SupplyDialogState extends State<SupplyDialog> {
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Image.asset(supplyAsset(action, 1), height: 64),
+            GameMarker(supplyMarker(action, 1), height: 64),
             const SizedBox(height: 12),
             Text(
               l10n.stonesPlaced(ActionSupply.stoneCapacity - widget.stoneCount),
@@ -87,8 +89,8 @@ class _SupplyDialogState extends State<SupplyDialog> {
                     alignment: Alignment.centerLeft,
                     child: Opacity(
                       opacity: willBeConsumed(index) ? 0.3 : 1,
-                      child: Image.asset(
-                        supplyAsset(widget.action, item),
+                      child: GameMarker(
+                        supplyMarker(widget.action, item),
                         height: 48,
                         semanticLabel: tablets
                             ? l10n.tabletOption(item)

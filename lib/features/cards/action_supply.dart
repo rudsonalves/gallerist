@@ -111,10 +111,9 @@ class ActionSupply {
   }
 }
 
-String supplyAsset(SupplyAction action, int item) => switch (action) {
-  SupplyAction.tablet =>
-    "assets/tablets/tablet-${item.toString().padLeft(2, '0')}.png",
-  SupplyAction.potion => 'assets/potions/postion-$item.png',
-  SupplyAction.standingStone => 'assets/actions/erect-standing-stone.png',
-  SupplyAction.runestone => 'assets/actions/erect-runestone.png',
+String supplyMarker(SupplyAction action, int item) => switch (action) {
+  SupplyAction.tablet => "tablets/tablet-${item.toString().padLeft(2, '0')}",
+  SupplyAction.potion => 'potions/potion-$item',
+  SupplyAction.standingStone => 'actions/erect-standing-stone',
+  SupplyAction.runestone => 'actions/erect-runestone',
 };

@@ -1,3 +1,5 @@
+import 'package:gallerist/app/widgets/game_marker.dart';
+
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
@@ -62,8 +64,8 @@ class _LaunchIntroState extends State<LaunchIntro>
                 constraints.maxHeight * 0.46,
               ),
             );
-            final artwork = Image.asset(
-              'assets/icons/play-store-icon.png',
+            final artwork = GameMarker(
+              'icons/play-store-icon',
               width: size,
               height: size,
               excludeFromSemantics: true,

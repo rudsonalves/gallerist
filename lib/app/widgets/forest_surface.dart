@@ -13,12 +13,7 @@ class ForestSurface extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        Image.asset(
-          'assets/backgrounds/forest-floor.png',
-          fit: BoxFit.cover,
-          excludeFromSemantics: true,
-        ),
-        const ColoredBox(color: Color(0x33102B28)),
+        const ColoredBox(color: Color(0xFF263238)),
         if (showPanel)
           const Positioned.fill(
             left: 10,

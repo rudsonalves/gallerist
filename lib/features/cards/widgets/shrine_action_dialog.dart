@@ -1,3 +1,5 @@
+import 'package:gallerist/app/widgets/game_marker.dart';
+
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
@@ -97,8 +99,8 @@ class _ShrineActionDialogState extends State<ShrineActionDialog> {
                           }),
                     label: Opacity(
                       opacity: selected.contains(action) ? 1 : 0.35,
-                      child: Image.asset(
-                        'assets/actions/${action.icon}.png',
+                      child: GameMarker(
+                        'actions/${action.icon}',
                         height: 40,
                         width: 40,
                         semanticLabel: action.label(l10n),

@@ -1,3 +1,5 @@
+import 'package:gallerist/app/widgets/game_marker.dart';
+
 import '../../l10n/app_localizations.dart';
 
 import 'dart:math';
@@ -140,8 +142,8 @@ class _CardsPageState extends State<CardsPage> {
             ),
             IconButton(
               tooltip: l10n.summaryAmulet,
-              icon: Image.asset(
-                'assets/actions/add-gem-to-amulet.png',
+              icon: GameMarker(
+                'actions/add-gem-to-amulet',
                 width: 28,
                 height: 28,
                 excludeFromSemantics: true,
@@ -404,7 +406,7 @@ class _CardsPageState extends State<CardsPage> {
   Widget inventoryButton(SupplyAction category, String label, String icon) {
     return IconButton(
       tooltip: label,
-      icon: Image.asset('assets/actions/$icon.png', width: 28, height: 28),
+      icon: GameMarker('actions/$icon', width: 28, height: 28),
       onPressed: gameFinished
           ? null
           : () => showDialog<void>(

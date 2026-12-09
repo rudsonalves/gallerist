@@ -1,3 +1,5 @@
+import 'package:gallerist/app/widgets/game_marker.dart';
+
 import 'package:flutter/services.dart' show PlatformException;
 import 'package:material_ui/material_ui.dart';
 
@@ -49,8 +51,8 @@ class _AboutPageState extends State<AboutPage> {
               Center(
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(16),
-                  child: Image.asset(
-                    'assets/icons/play-store-icon.png',
+                  child: GameMarker(
+                    'icons/play-store-icon',
                     width: 88,
                     height: 88,
                   ),

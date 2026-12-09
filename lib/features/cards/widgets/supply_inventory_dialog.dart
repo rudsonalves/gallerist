@@ -1,3 +1,5 @@
+import 'package:gallerist/app/widgets/game_marker.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../l10n/app_localizations.dart';
@@ -80,8 +82,8 @@ class SupplyInventoryDialog extends StatelessWidget {
                               opacity: index < supply.stoneCount(action)
                                   ? 1
                                   : 0.3,
-                              child: Image.asset(
-                                supplyAsset(action, 1),
+                              child: GameMarker(
+                                supplyMarker(action, 1),
                                 height: 38,
                                 excludeFromSemantics: true,
                               ),
@@ -131,8 +133,8 @@ class SupplyInventoryDialog extends StatelessWidget {
       ),
       icon: Opacity(
         opacity: available ? 1 : 0.3,
-        child: Image.asset(
-          supplyAsset(category, item),
+        child: GameMarker(
+          supplyMarker(category, item),
           height: 46,
           excludeFromSemantics: true,
         ),

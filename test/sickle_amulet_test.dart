@@ -30,14 +30,17 @@ void main() {
     expect(List.generate(6, amulet.gemAt), unorderedEquals(AmuletGem.values));
   });
 
-  testWidgets('tapping an image row places one gem for the current action', (
+  testWidgets('tapping a row places one gem for the current action', (
     tester,
   ) async {
     final amulet = SickleAmulet();
     final random = Random(17);
     await tester.pumpWidget(
       MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
+        ],
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: AmuletDialog(
@@ -49,14 +52,9 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(
-      find.image(const AssetImage('assets/images/medallion-mint.png')),
-      findsOneWidget,
-    );
     await tester.tap(find.byKey(const ValueKey('amulet-row-2')));
     await tester.pumpAndSettle();
-    final gem = amulet.gemAt(4)!;
-    expect(find.image(AssetImage(gem.asset)), findsOneWidget);
+    expect(amulet.gemAt(4), isNotNull);
     await tester.tap(
       find.byKey(const ValueKey('amulet-row-2')),
       warnIfMissed: false,

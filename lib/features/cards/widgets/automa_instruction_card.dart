@@ -1,3 +1,5 @@
+import 'package:gallerist/app/widgets/game_marker.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/widgets/forest_surface.dart';
@@ -84,8 +86,8 @@ class AutomaInstructionCard extends StatelessWidget {
         ? IconButton.outlined(
             tooltip: l10n.executeShrineAction,
             onPressed: onShrineAction,
-            icon: Image.asset(
-              'assets/actions/any-action.png',
+            icon: GameMarker(
+              'actions/any-action',
               width: 48,
               height: 48,
               excludeFromSemantics: true,
@@ -104,8 +106,8 @@ class AutomaInstructionCard extends StatelessWidget {
             runSpacing: 8,
             children: [
               for (final icon in actionIcons)
-                Image.asset(
-                  'assets/actions/$icon.png',
+                GameMarker(
+                  'actions/$icon',
                   width: 48,
                   height: 48,
                   excludeFromSemantics: true,
@@ -129,11 +131,7 @@ class AutomaInstructionCard extends StatelessWidget {
                     Stack(
                       alignment: const Alignment(0, 0.35),
                       children: [
-                        Image.asset(
-                          'assets/icons/bag.png',
-                          width: 48,
-                          height: 48,
-                        ),
+                        GameMarker('icons/bag', width: 48, height: 48),
                         Text(
                           '$distance',
                           style: const TextStyle(
@@ -224,8 +222,8 @@ class AutomaInstructionCard extends StatelessWidget {
                 const SizedBox(height: 8),
                 Align(
                   alignment: Alignment.centerLeft,
-                  child: Image.asset(
-                    dolmenSetup!.pair.asset,
+                  child: GameMarker(
+                    dolmenSetup!.pair.marker,
                     height: 64,
                     semanticLabel: dolmenSetup!.pair.label(l10n),
                   ),
@@ -301,8 +299,8 @@ class AutomaInstructionCard extends StatelessWidget {
           crossAxisAlignment: WrapCrossAlignment.center,
           spacing: 4,
           children: [
-            Image.asset(
-              'assets/actions/${action.icon}.png',
+            GameMarker(
+              'actions/${action.icon}',
               width: 32,
               height: 32,
               semanticLabel: action.label(l10n),
@@ -310,8 +308,8 @@ class AutomaInstructionCard extends StatelessWidget {
             if (item != null &&
                 (action == ShrineAction.tablet ||
                     action == ShrineAction.potion))
-              Image.asset(
-                supplyAsset(action.supply!, item),
+              GameMarker(
+                supplyMarker(action.supply!, item),
                 height: 32,
                 semanticLabel: action == ShrineAction.tablet
                     ? l10n.tabletOption(item)
@@ -332,14 +330,14 @@ class AutomaInstructionCard extends StatelessWidget {
 
   Widget _buildKnowledgeProvision(AppLocalizations l10n) {
     final choice = knowledgeChoice;
-    final knowledgeIcon = Image.asset(
-      'assets/actions/move-knowledge-marker-forward.png',
+    final knowledgeIcon = GameMarker(
+      'actions/move-knowledge-marker-forward',
       width: 48,
       height: 48,
       excludeFromSemantics: true,
     );
-    final provisionsIcon = Image.asset(
-      'assets/actions/take-provision-or-die.png',
+    final provisionsIcon = GameMarker(
+      'actions/take-provision-or-die',
       width: 48,
       height: 48,
       excludeFromSemantics: true,
@@ -381,14 +379,14 @@ class AutomaInstructionCard extends StatelessWidget {
 
   Widget _buildSickleAmulet(AppLocalizations l10n) {
     final slot = placedGem;
-    final sickleIcon = Image.asset(
-      'assets/actions/move-sickle-forward.png',
+    final sickleIcon = GameMarker(
+      'actions/move-sickle-forward',
       width: 48,
       height: 48,
       excludeFromSemantics: true,
     );
-    final amuletIcon = Image.asset(
-      'assets/actions/add-gem-to-amulet.png',
+    final amuletIcon = GameMarker(
+      'actions/add-gem-to-amulet',
       width: 48,
       height: 48,
       excludeFromSemantics: true,
@@ -447,8 +445,8 @@ class AutomaInstructionCard extends StatelessWidget {
         spacing: 8,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          Image.asset(
-            'assets/actions/${icons[actions.indexOf(selection.action)]}.png',
+          GameMarker(
+            'actions/${icons[actions.indexOf(selection.action)]}',
             width: 48,
             height: 48,
             semanticLabel: supplyActionLabel(l10n, selection.action),
@@ -462,8 +460,8 @@ class AutomaInstructionCard extends StatelessWidget {
               ),
             )
           else
-            Image.asset(
-              supplyAsset(selection.action, selection.item),
+            GameMarker(
+              supplyMarker(selection.action, selection.item),
               height: 64,
               semanticLabel: isTablet
                   ? l10n.tabletOption(selection.item)
@@ -491,8 +489,8 @@ class AutomaInstructionCard extends StatelessWidget {
                         (action.isStone && (stoneCount?.call(action) ?? 0) == 0)
                     ? null
                     : () => onSupplyAction!(action),
-                icon: Image.asset(
-                  'assets/actions/${icons[index]}.png',
+                icon: GameMarker(
+                  'actions/${icons[index]}',
                   width: 48,
                   height: 48,
                   excludeFromSemantics: true,
