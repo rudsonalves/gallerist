@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026/12/10 - media/icons-03
+
+This change expands the icon assets, organizes existing PNG filenames by action area, and adds documentation for a proposed game bot.
+
+1. **assets/icons**
+
+   * Renamed existing action icons with `action-`, `colony-`, `market-`, `media-`, and `sales-` prefixes without changing their image content.
+   * Added icons for four art types, three meeple types, and three ticket types.
+
+2. **assets/images/icons.svg**
+
+   * Added vector artwork for modern art, sculpture, photography, and painting icons.
+   * Removed embedded PNG reference images and updated the SVG’s swatches and editor metadata.
+
+3. **docs**
+
+   * Added `bot.md` to record the bot’s purpose, preferences, tracked state, first-round decisions, and rules still to be defined.
+   * Removed three SVG files for group, public, and thumbs-up icons.
+
+### Conclusion
+
+The change set broadens the available icon assets and records the current bot design. It changes assets and documentation only.
 ## 2026/12/09 - start/icons-02
 
 This change replaces the app’s game artwork with temporary markers, adds a new icon set with an editable SVG source, and removes the Linux, macOS, and Windows runner projects. It also updates localization generation and the affected widget test.
